@@ -1,0 +1,28 @@
+# MacOS
+.DS_store
+.AppleDouble
+.LSOverride
+
+# Archivos de caché de Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Entornos virtuales
+env/
+venv/
+.venv/
+EchoDownloader-env/
+
+# Archivos temporales y de logs
+*.log
+*.tmp
+*.pot
+*.bak
+
+# Archivos de configuración de VSCode
+.vscode/
+
+# Directorio de tests
+test/
