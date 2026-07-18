@@ -1,16 +1,17 @@
 from argparse import ArgumentParser, Namespace
 
 from .config import PROJECT_NAME, VERSION_PROJECT
-from .core import download_yt_url
+from .core import run
+from .view.display import banner
 from .enums.media_type import MediaType
-from .exceptions.exceptions import ParseDataError, FileValidationError
-from .model.echomedia import EchoMedia
+from .exceptions.exceptions import EmptyDataError, FileValidationError, ParseDataError
 from .model.echofile import EchoFile
+from .model.echomedia import EchoMedia
 from .model.parser import Parser
 from .utils.file_utilities import check_file
 from .utils.parse_url import parse_yt_url
 from .utils.screen_colors import RUNNING_COLOR, RESET_COLOR
-from .utils.system_utilities import exit_error
+from .utils.system_utilities import exit_error, clear_screen
 
 def add_source_parsers(media_parser: ArgumentParser) -> None:
     source_subparsers = media_parser.add_subparsers(
@@ -86,14 +87,15 @@ def build_download_request(args:Namespace) -> EchoMedia | EchoFile:
     raise ValueError(f"Origen no reconocido: {args.source}")
 
 def main() -> None:
+    clear_screen()
+    banner()
+    
     parser:ArgumentParser = config_parser()
     args:Namespace = parser.parse_args()
 
     try:
         download_data:EchoMedia|EchoFile = build_download_request(args)
-        # continuacion
-    except (ParseDataError, FileValidationError, ValueError) as e:
+        run(download_data)
+    except (EmptyDataError, FileValidationError, ParseDataError, ValueError) as e:
         exit_error(str(e))
-
-    print(args)
     

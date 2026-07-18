@@ -18,9 +18,9 @@ def parse_yt_url(url:str) -> str:
     elif domain == 'youtu.be':
         video_id:str = parsed.path.lstrip('/')
     else:
-        raise ParseDataError(f"Dominio de YouTube no reconocido: {url}")
+        raise ParseDataError(f"{url} > Dominio de YouTube no reconocido")
     
     if not video_id:
-        raise ParseDataError("No se ha podido extraer el ID del video de la URL")
+        raise ParseDataError(f"{url} > No se ha podido extraer el ID del video de la URL")
     
     return f"https://www.youtube.com/watch?v={video_id}"
