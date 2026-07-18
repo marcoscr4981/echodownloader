@@ -1,10 +1,16 @@
 from argparse import ArgumentParser, Namespace
 
 from .config import PROJECT_NAME, VERSION_PROJECT
+from .core import download_yt_url
 from .enums.media_type import MediaType
-from .utils.screen_colors import RUNNING_COLOR, RESET_COLOR
-
+from .exceptions.exceptions import ParseDataError, FileValidationError
+from .model.echomedia import EchoMedia
+from .model.echofile import EchoFile
 from .model.parser import Parser
+from .utils.file_utilities import check_file
+from .utils.parse_url import parse_yt_url
+from .utils.screen_colors import RUNNING_COLOR, RESET_COLOR
+from .utils.system_utilities import exit_error
 
 def add_source_parsers(media_parser: ArgumentParser) -> None:
     source_subparsers = media_parser.add_subparsers(
@@ -39,7 +45,6 @@ def add_source_parsers(media_parser: ArgumentParser) -> None:
         help="Espera entre descargas en segundos"
     )
 
-
 def config_parser() -> ArgumentParser:
     parser = Parser(prog=PROJECT_NAME)
 
@@ -65,23 +70,30 @@ def config_parser() -> ArgumentParser:
 
     return parser
 
-def check_args(args:Namespace) -> None:
-    type_file = MediaType(args.media)
+def build_download_request(args:Namespace) -> EchoMedia | EchoFile:
+    media_type:MediaType = MediaType(args.media)
     
-    if args.media == type_file.AUDIO.value:
-        check_options(args)
-    elif args.media == type_file.VIDEO.value:
-        check_options(args)
-
-def check_options(args:Namespace) -> None:
     if args.source == 'url':
-        pass
-    if args.source == 'file':
-        pass
+        url:str = parse_yt_url(args.value)
+
+        return EchoMedia(url, media_type)
+    elif args.source == 'file':
+        file_path:str = args.value
+        check_file(file_path)
+
+        return EchoFile(file_path, media_type, delay=args.delay)
+
+    raise ValueError(f"Origen no reconocido: {args.source}")
 
 def main() -> None:
     parser:ArgumentParser = config_parser()
-    args: Namespace = parser.parse_args()
+    args:Namespace = parser.parse_args()
+
+    try:
+        download_data:EchoMedia|EchoFile = build_download_request(args)
+        # continuacion
+    except (ParseDataError, FileValidationError, ValueError) as e:
+        exit_error(str(e))
 
     print(args)
     

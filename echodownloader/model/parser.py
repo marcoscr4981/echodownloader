@@ -29,10 +29,10 @@ class Parser(argparse.ArgumentParser):
         print(f"{self.__ident}{INFO_COLOR}Descarga audio o vídeo desde YouTube{RESET_COLOR}\n")
 
         print(f"{self.__ident}{INFO_COLOR}Uso:{RESET_COLOR}")
-        print(f"{self.__ident * 2}{self.prog} audio url <url>")
+        print(f"{self.__ident * 2}{self.prog} audio url <\"url\">{self.__ident}(La URL entre comillas dobles)")
         print(f"{self.__ident * 2}{self.prog} audio file <archivo.txt> [-d segundos]\n\n")
 
-        print(f"{self.__ident * 2}{self.prog} video url <url>")
+        print(f"{self.__ident * 2}{self.prog} video url <\"url\">{self.__ident}(La URL entre comillas dobles)")
         print(f"{self.__ident * 2}{self.prog} video file <archivo.txt> [-d segundos]")
 
         print(f"\n{self.__ident}{INFO_COLOR}Opciones:{RESET_COLOR}")

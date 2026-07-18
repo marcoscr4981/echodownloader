@@ -2,11 +2,12 @@ from enum import Enum
 
 class MediaType(Enum):
 
-    AUDIO = ("audio", "Descargar el audio de un video")
-    VIDEO = ("video", "Descargar el video completo")
+    AUDIO = "audio"
+    VIDEO = "video"
 
-    def __init__(self, value:str, description:str) -> None:
-        self._value_ = value
-        self.description = description
-
-        super().__init__()
+    @property
+    def description(self) -> str:
+        return {
+            MediaType.AUDIO: "Descargar el audio de un video",
+            MediaType.VIDEO: "Descargar el video completo"
+        }[self]

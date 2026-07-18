@@ -1,13 +1,10 @@
 from .enums.media_type import MediaType
+from .model.echomedia import EchoMedia
+from .model.echofile import EchoFile
+from .utils.parse_url import parse_yt_url
 
-def download_yt_url(type:MediaType, url:str, barner:bool = False):
-    if url is None:
-        pass
+def download_yt_url(media_type:MediaType, url:str, barner:bool = False) -> None:
+    pass
 
-    if bool:
-        pass
-
-    if type.AUDIO.value:
-        pass
-    elif type.VIDEO.value:
-        pass
+def download_yo_urls_file(media_type:MediaType, path:str) -> None:
+    pass
