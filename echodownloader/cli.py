@@ -4,7 +4,7 @@ from .config import PROJECT_NAME, VERSION_PROJECT
 from .core import run
 from .view.display import banner
 from .enums.media_type import MediaType
-from .exceptions.exceptions import EmptyDataError, FileValidationError, ParseDataError
+from .exceptions.exceptions import EmptyDataError, FileValidationError, ParseDataError, DownloadError
 from .model.echofile import EchoFile
 from .model.echomedia import EchoMedia
 from .model.parser import Parser
@@ -96,6 +96,6 @@ def main() -> None:
     try:
         download_data:EchoMedia|EchoFile = build_download_request(args)
         run(download_data)
-    except (EmptyDataError, FileValidationError, ParseDataError, ValueError) as e:
+    except (EmptyDataError, FileValidationError, ParseDataError, ValueError, DownloadError) as e:
         exit_error(str(e))
     

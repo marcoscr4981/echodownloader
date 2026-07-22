@@ -1,6 +1,6 @@
 PROJECT_NAME = "EchoDownloader"
-VERSION_PROJECT = "v1.1"
-PROJECT_DATE = "17/07/2025"
+VERSION_PROJECT = "v2.0"
+PROJECT_DATE = "23/07/2026"
 REPO_WEB = "https://github.com/marcoscr4981/echodownloader"
 
 AUTHOR_NAME = "Marcos Cuadrado Rey"

@@ -10,3 +10,7 @@ class FileValidationError(Exception):
 class ParseDataError(Exception):
     def __init__(self, message:str = 'Se ha producido un problema al parsear los datos') -> None:
         super().__init__(message)
+
+class DownloadError(Exception):
+    def __init__(self, message:str = 'Se ha producido un error al conectar con YouTube') -> None:
+        super().__init__(message)

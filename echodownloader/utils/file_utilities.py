@@ -1,10 +1,17 @@
+import os
 from pathlib import Path
+import random
+import re
+import unicodedata
 
 from .parse_url import parse_yt_url
+
+from ..enums.media_type import MediaType
 from ..exceptions.exceptions import EmptyDataError, FileValidationError, ParseDataError
 from ..model.echofile import EchoFile
 from ..model.echomedia import EchoMedia
 from ..view.display import show_error
+
 
 def check_file(path:str) -> None:
     if path is None:
@@ -69,3 +76,60 @@ def read_urls_from_file(echofile:EchoFile) -> None:
     for url in valid_urls:
         echofile.add_url(EchoMedia(url, echofile.media_type))
     
+
+def generate_unique_file_path(echomedia:EchoMedia) -> None:
+    base_path:Path = Path.cwd()
+    filename:str = sanitize_filename(echomedia.title)
+    extension:str = get_extension(echomedia)
+
+    candidate:Path = base_path / f"{filename}{extension}"
+    counter:int = 1
+
+    while candidate.exists():
+        candidate = base_path / f"{filename}_{counter}{extension}"
+        counter += 1
+
+    echomedia.download_filepath = str(candidate.with_suffix(""))
+
+
+def sanitize_filename(filename:str) -> str:
+    max_length:int = 100
+
+    normalized:str = (unicodedata
+                               .normalize("NFKD", filename)
+                               .encode("ascii", "ignore")
+                               .decode("ascii"))
+
+    # Sustituir tabuladores y saltos de línea por espacios
+    normalized = re.sub(
+        r'[\n\r\t]',
+        ' ',
+        normalized)
+
+    # Eliminar caracteres no permitidos
+    filename_chars:str = re.sub(
+        r'[<>:"/\\|?*]',
+        '',
+        normalized).strip()
+    
+    # Compactar espacios
+    filename_spaces:str = re.sub(
+        r'\s+',
+        ' ',
+        filename_chars).strip()
+    
+    sanitized:str = filename_spaces.rstrip(". ")
+
+    if not sanitized:
+        return 'download'
+    
+    return sanitized[:max_length].rstrip(". ")
+
+
+def get_extension(echomedia:EchoMedia) -> str:
+    if echomedia.media_type is MediaType.AUDIO:
+        return '.mp3'
+    elif echomedia.media_type is MediaType.VIDEO:
+        return '.mp4'
+    
+    raise ValueError(f"Tipo de medio no válido: {echomedia.media_type}")
