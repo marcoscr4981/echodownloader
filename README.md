@@ -1,80 +1,89 @@
 # EchoDownloader
 
-- [01 Descripción](#01-descripción)
-- [02 Instalación](#02-instalación)
-- [03 Uso](#03-uso)
-- [04 Estructura del proyecto](#04-estructura-del-proyecto) 
-- [05 Autor](#05-autor)
-- [06 Licencia](#06-licencia)
+* [01 Descripción](#01-descripción)
+* [02 Instalación](#02-instalación)
+* [03 Uso](#03-uso)
+* [04 Autor](#04-autor)
+* [05 Licencia](#05-licencia)
 
 ## 01 Descripción
 
-**EchoDownloader** es una herramienta de línea de comandos escrita en Python que permite descargar el **audio** o el **vídeo** de uno o varios vídeos de YouTube utilizando la librería **yt-dlp**. Es ideal para crear una biblioteca local de música, podcasts o vídeos.
+**EchoDownloader** es una herramienta de línea de comandos escrita en **Python** que permite descargar el **audio** o el **vídeo** de uno o varios vídeos de YouTube utilizando la librería **yt-dlp**. Es ideal para crear una biblioteca local de música, podcasts o vídeos.
 
-**Versión:** v2.0
-**Última revisión:** 23/07/2026
+**Versión:** v2.0.1
+**Última revisión:** 4 de agosto de 2026
 
-### Actualizaciones
+### Novedades
 
-- Nueva gestión de argumentos mediante subcomandos.
-- Soporte para descarga de vídeo.
-- Refactorización de la arquitectura interna.
-- Mejora en la gestión de errores.
-- Incorporación de pruebas unitarias.
+* Nueva gestión de argumentos mediante subcomandos.
+* Soporte para descarga de audio y vídeo.
+* Refactorización completa de la arquitectura del proyecto.
+* Conversión de los modelos principales a `dataclass`.
+* Compatibilidad con `pyproject.toml` y empaquetado moderno de Python.
+* Incorporación de pruebas unitarias.
 
 ### Características
 
-- Descarga **audio** en formato **MP3** (192 kbps).
-- Descarga **vídeo** en formato **MP4** con la mejor calidad disponible.
-- Permite descargar desde una única URL o desde un archivo de texto con múltiples URLs.
-- Evita sobrescribir archivos existentes generando automáticamente un nombre único.
-- Interfaz de consola limpia con mensajes informativos y de error personalizados.
-- Gestión de errores clara y controlada.
-- Compatible con **Linux**, **macOS** y **Windows**.
+* Descarga **audio** en formato **MP3** (192 kbps).
+* Descarga **vídeo** en formato **MP4** con la mejor calidad disponible.
+* Descarga desde una única URL o desde un archivo de texto con múltiples URLs.
+* Evita sobrescribir archivos existentes generando automáticamente un nombre único.
+* Interfaz de consola limpia con mensajes informativos y de error personalizados.
+* Gestión clara y controlada de errores.
+* Compatible con **Linux**, **macOS** y **Windows**.
 
 ### Requisitos
 
-- **Python** 3.10 o superior
-- **FFmpeg** instalado y accesible desde la línea de comandos
-- **Recomendado:** Utilizar un entorno virtual (`venv`).
+* **Python 3.11** o superior.
+* **FFmpeg** instalado y accesible desde la línea de comandos.
+* Se recomienda utilizar un entorno virtual (`venv`).
 
-### Librerías externas
-- **certifi:** Proporciona un almacén actualizado de certificados raíz para conexiones HTTPS seguras.
-- **colored:** Añade colores y formato al texto mostrado en la consola.
-- **typing_extensions:** Proporciona características de tipado compatibles con distintas versiones de Python.
-- **yt-dlp:** Biblioteca utilizada para descargar contenido multimedia de YouTube y de otros muchos sitios web.
+### Dependencias externas
+
+* **certifi:** Proporciona un almacén actualizado de certificados raíz para conexiones HTTPS.
+* **colored:** Añade colores y formato al texto mostrado en la consola.
+* **typing_extensions:** Proporciona características modernas de tipado compatibles con distintas versiones de Python.
+* **yt-dlp:** Biblioteca utilizada para descargar contenido multimedia de YouTube y de otros muchos servicios compatibles.
+
+---
 
 ## 02 Instalación
 
-### Clonar el repositorio de GitHub
+### Clonar el repositorio
 
 ```bash
 git clone https://github.com/marcoscr4981/echodownloader.git
-
 cd echodownloader
 ```
 
-> Se recomienda crear un entorno virtual antes de instalar las dependencias.
-> ```bash
-> python3 -m venv <nombre_entorno>
-> ```
-
-### Instalar las dependencias
+### Crear un entorno virtual (recomendado)
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
 ```
 
-## 03 Uso
-
-Si utilizas un entorno virtual, recuerda activarlo antes de ejecutar la aplicación.
+Activarlo:
 
 ```bash
 # Windows
-.\<nombre_entorno>\Scripts\activate
+.venv\Scripts\activate
 
 # Linux / macOS
-source <nombre_entorno>/bin/activate
+source .venv/bin/activate
+```
+
+### Instalar el proyecto
+
+Instala el proyecto en modo editable para desarrollo:
+
+```bash
+pip install -e .
+```
+
+Si únicamente deseas instalar las dependencias:
+
+```bash
+pip install -r requirements.txt
 ```
 
 Para desactivar el entorno virtual:
@@ -83,95 +92,86 @@ Para desactivar el entorno virtual:
 deactivate
 ```
 
-### Descargar desde una url
+---
+
+## 03 Uso
+
+### Descargar el audio de un vídeo
 
 ```bash
-python -m echodownloader audio|video url "https://www.youtube.com/watch?v=XXXXX"
+echodownloader audio url "https://www.youtube.com/watch?v=XXXXX"
 ```
 
-> La URL deberá ir entre comillas dobles
-
-### Descargar desde un archivo de texto ('.txt)
+### Descargar un vídeo
 
 ```bash
-python -m echodownloader audio|video file urls.txt
+echodownloader video url "https://www.youtube.com/watch?v=XXXXX"
 ```
 
-- El archivo de texto debe contener **una URL por línea**.
+> Se recomienda escribir la URL entre comillas dobles.
+
+### Descargar desde un archivo de texto
+
+Audio:
+
+```bash
+echodownloader audio file urls.txt
+```
+
+Vídeo:
+
+```bash
+echodownloader video file urls.txt
+```
+
+El archivo de texto debe contener **una URL por línea**.
 
 Puedes añadir un retraso entre descargas mediante el parámetro `-d`:
 
 ```bash
-python -m echodownloader audio|video file urls.txt -d 3
+echodownloader audio file urls.txt -d 3
 ```
 
 En este ejemplo se esperarán **3 segundos** entre cada descarga.
 
 ### Mostrar la ayuda
 
-También puedes utilizar la forma abreviada:
+```bash
+echodownloader --help
+```
+
+o
 
 ```bash
-python -m echodownloader --help
-````
-
-```bash
-python -m echodownloader -h
+echodownloader -h
 ```
 
 ### Mostrar la versión
 
 ```bash
-python -m echodownloader --version
+echodownloader --version
 ```
 
-O bien:
+o
 
 ```bash
-python -m echodownloader -v
+echodownloader -v
 ```
-
-## 04 Estructura del proyecto
-
-```text
-EchoDownloader/
-├── echodownloader/
-│   ├── __main__.py              # Punto de entrada de la aplicación
-│   ├── cli.py                   # Procesamiento de argumentos de línea de comandos
-│   ├── core.py                  # Orquestación del flujo principal de la aplicación
-│   ├── config.py                # Información y configuración del proyecto
-│   ├── enums/
-│   │   └── media_type.py        # Enumeración de tipos de descarga (audio/vídeo)
-│   ├── exceptions/
-│   │   └── exceptions.py        # Excepciones personalizadas de la aplicación
-│   ├── model/
-│   │   ├── echomedia.py         # Modelo de un elemento multimedia
-│   │   ├── echofile.py          # Modelo de un archivo con listas de URLs
-│   │   └── parser.py            # ArgumentParser personalizado
-│   ├── utils/
-│   │   ├── file_utilities.py    # Utilidades para archivos y nombres de descarga
-│   │   ├── parse_url.py         # Validación y análisis de URLs de YouTube
-│   │   ├── screen_colors.py     # Códigos ANSI para salida en color
-│   │   ├── system_utilities.py  # Utilidades del sistema operativo
-│   │   └── ydl_options.py       # Integración y configuración de yt-dlp
-│   └── view/
-│       └── display.py           # Presentación de mensajes en consola
-├── test/                        # Pruebas unitarias
-├── LICENSE.txt                  # Licencia del proyecto (MIT)
-├── README.md                    # Documentación del proyecto
-└── requirements.txt             # Dependencias del proyecto
-```
-
-## 05 Autor
-
-- **Nombre:** Marcos Cuadrado Rey
-- **Email:** marcoscr4981@gmail.com
-- **GitHub:** https://github.com/marcoscr4981
-
-## 06 Licencia
-
-- **Licencia:** MIT
 
 ---
 
-> Última actualización: 23 de Julio de 2026
+## 04 Autor
+
+* **Marcos Cuadrado Rey**
+* **Email:** [marcoscr4981@gmail.com](mailto:marcoscr4981@gmail.com)
+* **GitHub:** https://github.com/marcoscr4981
+
+---
+
+## 05 Licencia
+
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo **LICENSE** para obtener más información.
+
+---
+
+> Última actualización: 4 de agosto de 2026

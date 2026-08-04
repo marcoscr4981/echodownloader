@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echodownloader-project"
+version = "2.0.1"
+description = "Descargador de audio y vídeo de YouTube"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Marcos Cuadrado Rey", email = "marcoscr4981@gmail.com" }
+]
+dependencies = [
+    "certifi>=2026.6.17",
+    "colored>=2.3.2",
+    "typing_extensions>=4.16.0",
+    "yt-dlp>=2026.6.9"
+]
+
+[project.urls]
+Homepage = "https://github.com/marcoscr4981/echodownloader"
+Repository = "https://github.com/marcoscr4981/echodownloader"
+
+[project.scripts]
+echodownloader = "echodownloader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

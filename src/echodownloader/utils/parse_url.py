@@ -2,6 +2,7 @@ from urllib.parse import urlparse, parse_qs, ParseResult
 
 from ..exceptions.exceptions import ParseDataError
 
+
 def parse_yt_url(url:str) -> str:
     if url is None:
         raise ParseDataError("No se ha proporcionado ninguna URL")

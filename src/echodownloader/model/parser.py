@@ -3,6 +3,7 @@ import argparse
 from ..config import *
 from ..utils.screen_colors import ERROR_COLOR, INFO_COLOR, RUNNING_COLOR, RESET_COLOR
 
+
 class Parser(argparse.ArgumentParser):
 
     __ident:str = ' ' * 4
@@ -22,19 +23,20 @@ class Parser(argparse.ArgumentParser):
     
     def intro(self):
         print(f"\n{RUNNING_COLOR}[{PROJECT_NAME}]{RESET_COLOR}")
-        print(f"\n{INFO_COLOR}Versión:{RESET_COLOR} {VERSION_PROJECT} ({PROJECT_DATE})")
-        print(f"{INFO_COLOR}Autor:{RESET_COLOR} {AUTHOR_NAME} ({WEB})\n")
+        print(f"\n{INFO_COLOR}Versión:{RESET_COLOR} {VERSION} ({RELEASE_DATE})")
+        print(f"{INFO_COLOR}Autor:{RESET_COLOR} {AUTHOR} ({AUTHOR_URL})\n")
 
     def options(self):
         print(f"{self.__ident}{INFO_COLOR}Descarga audio o vídeo desde YouTube{RESET_COLOR}\n")
 
         print(f"{self.__ident}{INFO_COLOR}Uso:{RESET_COLOR}")
-        print(f"{self.__ident * 2}{self.prog} audio url <\"url\">{self.__ident}(La URL entre comillas dobles)")
-        print(f"{self.__ident * 2}{self.prog} audio file <archivo.txt> [-d segundos]\n\n")
+        print(f"{self.__ident * 2}{self.prog.lower()} audio url <\"url\">{self.__ident*2}(La URL entre comillas dobles)")
+        print(f"{self.__ident * 2}{self.prog.lower()} audio file <archivo.txt> [-d segundos]\n\n")
 
-        print(f"{self.__ident * 2}{self.prog} video url <\"url\">{self.__ident}(La URL entre comillas dobles)")
-        print(f"{self.__ident * 2}{self.prog} video file <archivo.txt> [-d segundos]")
+        print(f"{self.__ident * 2}{self.prog.lower()} video url <\"url\">{self.__ident*2}(La URL entre comillas dobles)")
+        print(f"{self.__ident * 2}{self.prog.lower()} video file <archivo.txt> [-d segundos]")
 
         print(f"\n{self.__ident}{INFO_COLOR}Opciones:{RESET_COLOR}")
         print(f"{self.__ident * 2}-v, --version       Muestra la versión")
         print(f"{self.__ident * 2}-d, --delay         Espera entre descargas desde archivo\n")
+        

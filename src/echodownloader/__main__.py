@@ -16,6 +16,7 @@ from typing import Optional
 from .cli import main
 from .utils.screen_colors import ERROR_COLOR, RESET_COLOR
 
+
 def def_handler(sig:int, frame:Optional[FrameType]) -> None:
     print(f"\n\n{ERROR_COLOR}[!] Saliendo...\n{RESET_COLOR}")
     sys.exit(1)

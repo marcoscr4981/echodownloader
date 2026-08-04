@@ -1,28 +1,175 @@
-# MacOS
-.DS_store
+# ==============================
+# OS
+# ==============================
+
+# macOS
+
+.DS_Store
 .AppleDouble
 .LSOverride
+Icon?
+._*
 
-# Archivos de caché de Python
-__pycache__/
+# Windows
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.stackdump
+
+# Linux
+
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ==============================
+# Python
+# ==============================
+
+# Bytecode and cache
+
+**pycache**/
 *.py[cod]
+*$py.class
 *.pyo
 *.pyd
 
-# Entornos virtuales
-env/
-venv/
-.venv/
-EchoDownloader-env/
+# Compiled extensions
 
-# Archivos temporales y de logs
+*.so
+
+# Virtual environments
+
+.env
+.env.*
+venv/
+env/
+ENV/
+.venv/
+
+# Distribution and packaging
+
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+
+*.manifest
+*.spec
+
+# Logs and temporary files
+
 *.log
 *.tmp
-*.pot
+*.temp
 *.bak
+*.swp
+*.swo
 
-# Archivos de configuración de VSCode
+# ==============================
+# Testing and coverage
+# ==============================
+
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+*.py,cover
+.pytest_cache/
+.tox/
+.nox/
+hypothesis/
+
+# ==============================
+# Analysis tools
+# ==============================
+
+# MyPy
+
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+
+.ruff_cache/
+
+# Pyright
+
+.pyright/
+
+# Pylint
+
+.pylint.d/
+
+# ==============================
+# IDEs and editors
+# ==============================
+
+# Visual Studio Code
+
 .vscode/
 
-# Directorio de tests
-test/
+# JetBrains
+
+.idea/
+
+# Vim
+
+*.swp
+*.swo
+
+# Sublime Text
+
+*.sublime-project
+*.sublime-workspace
+
+# ==============================
+# Documentación
+# ==============================
+
+docs/_build/
+site/
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+
+.ipynb_checkpoints/
+
+# ==============================
+# Local project files
+# ==============================
+
+# Environment variables and secrets
+
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Local configuration
+
+*.local

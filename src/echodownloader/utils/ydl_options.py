@@ -4,7 +4,7 @@ from yt_dlp.utils import DownloadError as YtDlpDownloadError
 from ..enums.media_type import MediaType
 from ..exceptions.exceptions import DownloadError
 from ..model.echomedia import EchoMedia
-from ..utils.file_utilities import generate_unique_file_path
+
 
 class SilentLogger:
     def debug(self, msg): pass

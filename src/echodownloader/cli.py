@@ -1,6 +1,6 @@
 from argparse import ArgumentParser, Namespace
 
-from .config import PROJECT_NAME, VERSION_PROJECT
+from .config import PROJECT_NAME, VERSION
 from .core import run
 from .view.display import banner
 from .enums.media_type import MediaType
@@ -12,6 +12,7 @@ from .utils.file_utilities import check_file
 from .utils.parse_url import parse_yt_url
 from .utils.screen_colors import RUNNING_COLOR, RESET_COLOR
 from .utils.system_utilities import exit_error, clear_screen
+
 
 def add_source_parsers(media_parser: ArgumentParser) -> None:
     source_subparsers = media_parser.add_subparsers(
@@ -53,7 +54,7 @@ def config_parser() -> ArgumentParser:
         "-v",
         "--version",
         action="version",
-        version=f"{RUNNING_COLOR}{PROJECT_NAME} {VERSION_PROJECT}{RESET_COLOR}",
+        version=f"{RUNNING_COLOR}{PROJECT_NAME} {VERSION}{RESET_COLOR}",
         help=f"Versión de {PROJECT_NAME}"
     )
 

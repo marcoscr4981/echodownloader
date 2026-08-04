@@ -7,6 +7,7 @@ from .utils.file_utilities import generate_unique_file_path, read_urls_from_file
 from .utils.ydl_options import get_video_title, download_yt
 from .view.display import show_downloading, show_fetching_info, show_download_complete, show_download_error
 
+
 def run(download_request:EchoMedia|EchoFile) -> None:
     if isinstance(download_request, EchoMedia):
         download_yt_url(download_request)
@@ -29,7 +30,7 @@ def download_yt_url(echomedia:EchoMedia) -> None:
 def download_yt_urls_file(echofile:EchoFile) -> None:
     read_urls_from_file(echofile)
 
-    media_list:list[str] = echofile.get_list_urls()
+    media_list:list[str] = echofile.url_list
 
     for index, echomedia in enumerate(media_list):
         try:
